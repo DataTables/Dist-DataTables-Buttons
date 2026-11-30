@@ -2279,7 +2279,7 @@ class Buttons {
             })
                 .on('keydown.dtb-collection', function (e) {
                 // Focus trap for tab key
-                var elements = content.find('a, button');
+                var elements = content.find('a, button, input, select, textarea');
                 var active = document.activeElement;
                 var first = elements.eq(0);
                 var last = elements.eq(elements.count() - 1);
@@ -2438,7 +2438,9 @@ class Buttons {
                     .prop('disabled', true);
             }
             else {
-                button.node.classAdd(domStructure.disabled).prop('disabled', true);
+                button.node
+                    .classAdd(domStructure.disabled)
+                    .prop('disabled', true);
             }
             // The liner could have a disabled class on it as well
             if (domStructure.liner && domStructure.liner.disabled) {
