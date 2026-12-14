@@ -2423,7 +2423,7 @@ class Buttons {
      */
     destroy() {
         // Key event listener
-        Dom.s('body').off('keydown.' + this.s.namespace);
+        Dom.s(document).off('keydown.' + this.s.namespace);
         // Individual button destroy (so they can remove their own events if
         // needed). Take a copy as the array is modified by `remove`
         var buttons = this.s.buttons.slice();
