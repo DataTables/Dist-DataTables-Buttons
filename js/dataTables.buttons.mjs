@@ -2079,7 +2079,9 @@ class Buttons {
         }
         if (options.closeButton) {
             display
-                .prepend('<div class="dtb-popover-close">&times;</div>')
+                .prepend(Dom.c('div')
+                .html(this.c.dom.popover.closeText)
+                .classAdd(this.c.dom.popover.closeClass))
                 .classAdd('dtb-collection-closeable');
         }
         if (hostNode.get(0) === document.body) {
@@ -2195,7 +2197,11 @@ class Buttons {
         }
         fadeIn(display, options.fade);
         if (options.background) {
-            Buttons.background(true, options.backgroundClassName, options.fade, options.backgroundHost || hostNode.get(0));
+            let backgroundClass = options.backgroundClassName;
+            if (options.collectionLayout.includes('fixed')) {
+                backgroundClass += ' fixed';
+            }
+            Buttons.background(true, backgroundClass, options.fade, options.backgroundHost || hostNode.get(0));
         }
         // This is bonkers, but if we don't have a click listener on the
         // background element, iOS Safari will ignore the body click
@@ -2224,7 +2230,7 @@ class Buttons {
                 if (
                 // Background click
                 Dom.s(e.target).classHas('dt-button-background') ||
-                    Dom.s(e.target).classHas('dtb-popover-close') ||
+                    Dom.s(e.target).classHas(c.dom.popover.closeClass) ||
                     // If not the current display element, or in the
                     // modal then somehow they have clicked behind the
                     // background
@@ -3680,6 +3686,10 @@ Buttons.defaults = {
             // optionally
             // , button: IButton - buttons inside the collection container
             // , split: ISplit - splits inside the collection container
+        },
+        popover: {
+            closeText: '&times;',
+            closeClass: 'dtb-popover-close'
         },
         split: {
             action: {
